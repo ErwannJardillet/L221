@@ -1,0 +1,206 @@
+*, *:after, *:before {margin: 0;padding: 0;box-sizing: border-box}
+
+/* ==========================================================
+   cube3d.css — Objet 3D en HTML/CSS pur (aucun JavaScript)
+
+   Un cube dont les 6 faces présentent les destinations du carnet.
+
+   Les 3 étages de la 3D :
+     1. .cube-scene : la « caméra », elle donne la perspective
+     2. .cube       : l'objet, il garde ses faces en 3D
+                      (transform-style: preserve-3d) et tourne
+     3. .cube-face  : chaque face est orientée (rotateX / rotateY)
+                      puis avancée de la moitié de l'arête (translateZ)
+   ========================================================== */
+
+
+/* ---------- 1. Mise en page de la section ---------- */
+
+.cube-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 24px 64px;
+}
+
+.cube-intro-texte {
+    flex: 1 1 300px;
+}
+
+.cube-intro-texte p {
+    margin-bottom: 12px;
+}
+
+.cube-intro-astuce {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: #777;
+}
+
+
+/* ---------- 2. La scène : point de vue et perspective ---------- */
+
+.cube-scene {
+    --arete: 200px;                     /* longueur d'un côté du cube */
+    --ecart: calc(var(--arete) / 2);    /* distance entre le centre et chaque face */
+
+    position: relative;
+    width: var(--arete);
+    height: var(--arete);
+    margin: 70px;                       /* place pour la rotation et l'ouverture */
+
+    perspective: 900px;                 /* plus la valeur est petite, plus la 3D est marquée */
+    perspective-origin: 50% 20%;        /* on regarde le cube légèrement du dessus */
+}
+
+/* Au survol, les faces s'écartent du centre : le cube « s'ouvre » */
+.cube-scene:hover {
+    --ecart: calc(var(--arete) * 0.8);
+}
+
+
+/* ---------- 3. Le cube : il tourne sur lui-même ---------- */
+
+.cube {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;       /* indispensable : sinon les faces sont aplaties */
+    transform: rotateX(-15deg) rotateY(-25deg);
+
+    animation-name: cube-tour;
+    animation-duration: 18s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+
+.cube-scene:hover .cube {
+    animation-play-state: paused;
+}
+
+/* Le cube présente chaque face pendant 2 secondes, puis passe à la suivante.
+   Les angles vont tous vers le négatif pour que la rotation garde le même sens.
+   rotateY(-385deg) = rotateY(-25deg) : la fin rejoint le début sans à-coup. */
+@keyframes cube-tour {
+    0%, 12%  { transform: rotateX(-15deg)  rotateY(-25deg);  }  /* avant   */
+    16%, 28% { transform: rotateX(-15deg)  rotateY(-115deg); }  /* droite  */
+    33%, 45% { transform: rotateX(-15deg)  rotateY(-205deg); }  /* arrière */
+    50%, 62% { transform: rotateX(-15deg)  rotateY(-295deg); }  /* gauche  */
+    66%, 78% { transform: rotateX(-105deg) rotateY(-385deg); }  /* haut    */
+    83%, 95% { transform: rotateX(75deg)   rotateY(-385deg); }  /* bas     */
+    100%     { transform: rotateX(-15deg)  rotateY(-385deg); }  /* retour à l'avant */
+}
+
+
+/* ---------- 4. Les 6 faces ---------- */
+
+.cube-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border: 4px solid #fff;
+    background-color: var(--couleur-face);
+    backface-visibility: hidden;        /* on ne voit pas l'envers des faces */
+
+    transition-property: transform;
+    transition-duration: 0.6s;
+    transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Chaque face : on la tourne vers sa direction, puis on l'avance de --ecart */
+.cube-face--avant   { transform: rotateY(0deg)   translateZ(var(--ecart)); }
+.cube-face--droite  { transform: rotateY(90deg)  translateZ(var(--ecart)); }
+.cube-face--arriere { transform: rotateY(180deg) translateZ(var(--ecart)); }
+.cube-face--gauche  { transform: rotateY(-90deg) translateZ(var(--ecart)); }
+.cube-face--haut    { transform: rotateX(90deg)  translateZ(var(--ecart)); }
+.cube-face--bas     { transform: rotateX(-90deg) translateZ(var(--ecart)); }
+
+/* Couleur du continent (reprend les couleurs de style.css) */
+.cube-face--europe   { --couleur-face: var(--europe); }
+.cube-face--asie     { --couleur-face: var(--asie); }
+.cube-face--amerique { --couleur-face: var(--amerique); }
+.cube-face--oceanie  { --couleur-face: var(--oceanie); }
+
+.cube-face img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cube-face figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 8px 12px;
+    line-height: 1.3;
+    color: #fff;
+    background-color: var(--couleur-face);
+}
+
+.cube-face figcaption strong {
+    display: block;
+    font-size: 1rem;
+}
+
+.cube-face figcaption span {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+
+/* ---------- 5. L'ombre au sol ---------- */
+
+/* Un disque flou couché à plat (rotateX 90°) sous le cube */
+.cube-ombre {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-image: radial-gradient(closest-side, rgba(0, 0, 0, 0.35), transparent);
+    transform: translateY(calc(var(--arete) * 0.95)) rotateX(90deg);
+
+    transition-property: transform, opacity;
+    transition-duration: 0.6s;
+    transition-timing-function: ease;
+}
+
+.cube-scene:hover .cube-ombre {
+    opacity: 0.6;
+    transform: translateY(calc(var(--arete) * 0.95)) rotateX(90deg) scale(1.5);
+}
+
+
+/* ---------- Écrans étroits ---------- */
+
+@media (max-width: 480px) {
+    .cube-scene {
+        --arete: 150px;
+        margin: 56px;
+    }
+
+    .cube-face figcaption {
+        padding: 6px 8px;
+    }
+
+    .cube-face figcaption strong {
+        font-size: 0.85rem;
+    }
+}
+
+
+/* ---------- Accessibilité : moins d'animations si demandé ---------- */
+
+/* Le cube reste immobile (mais toujours en 3D, vu de biais) */
+@media (prefers-reduced-motion: reduce) {
+    .cube {
+        animation: none;
+    }
+
+    .cube-face,
+    .cube-ombre {
+        transition: none;
+    }
+}

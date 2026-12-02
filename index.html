@@ -8,6 +8,7 @@
         <link rel="stylesheet" href="css/style.css">
         <link rel="stylesheet" href="css/custom_L221.css">
         <link rel="stylesheet" href="css/form.css">
+        <link rel="stylesheet" href="css/cube3d.css">
         <script src="js/form.js" defer></script>
     </head>
     <body>
@@ -23,13 +24,52 @@
         </header>
 
         <main class="accueil">
+            <!-- Objet 3D en HTML/CSS pur (css/cube3d.css) : un cube qui présente les 6 destinations -->
+            <section class="cube-intro">
+                <div class="cube-intro-texte">
+                    <h2>Le tour du monde en un cube</h2>
+                    <p>Six destinations, quatre continents : le cube tourne sur lui-même pour vous présenter chaque étape du carnet.</p>
+                    <p class="cube-intro-astuce">Survolez-le pour l'arrêter et l'ouvrir.</p>
+                </div>
+
+                <div class="cube-scene">
+                    <div class="cube-ombre"></div>
+                    <div class="cube">
+                        <figure class="cube-face cube-face--avant cube-face--europe">
+                            <img src="img/destinations/lisbonne.jpg" alt="">
+                            <figcaption><strong>Lisbonne</strong><span>Europe</span></figcaption>
+                        </figure>
+                        <figure class="cube-face cube-face--droite cube-face--europe">
+                            <img src="img/destinations/fjord.jpg" alt="">
+                            <figcaption><strong>Fjords de Norvège</strong><span>Europe</span></figcaption>
+                        </figure>
+                        <figure class="cube-face cube-face--arriere cube-face--asie">
+                            <img src="img/destinations/kyoto.jpg" alt="">
+                            <figcaption><strong>Kyoto</strong><span>Asie</span></figcaption>
+                        </figure>
+                        <figure class="cube-face cube-face--gauche cube-face--asie">
+                            <img src="img/destinations/halong.jpg" alt="">
+                            <figcaption><strong>Baie d'Halong</strong><span>Asie</span></figcaption>
+                        </figure>
+                        <figure class="cube-face cube-face--haut cube-face--amerique">
+                            <img src="img/destinations/ouest.jpg" alt="">
+                            <figcaption><strong>Ouest américain</strong><span>Amérique</span></figcaption>
+                        </figure>
+                        <figure class="cube-face cube-face--bas cube-face--oceanie">
+                            <img src="img/destinations/zelande.jpg" alt="">
+                            <figcaption><strong>Nouvelle-Zélande</strong><span>Océanie</span></figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+
             <section class="europe">
                 <h2>Europe</h2>
                 <div class="articles">
                     <article>
                         <h3>Lisbonne, la ville aux sept collines</h3>
                         <p class="date">Publié le 12 mars 2026</p>
-                        <img src="https://picsum.photos/seed/lisbonne/800/450" alt="Vue sur les toits de Lisbonne">
+                        <img src="img/destinations/lisbonne.jpg" alt="Les toits de l'Alfama à Lisbonne, vus du belvédère de Santa Luzia">
                         <p>Entre les tramways jaunes, les azulejos et les miradouros, Lisbonne se découvre à pied, en montant et en descendant ses ruelles pavées.</p>
                         <h4>Localisation :</h4>
                         <iframe
@@ -47,7 +87,7 @@
                     <article>
                         <h3>Les fjords de Norvège</h3>
                         <p class="date">Publié le 28 avril 2026</p>
-                        <img src="https://picsum.photos/seed/fjord/800/450" alt="Fjord norvégien entouré de montagnes">
+                        <img src="img/destinations/fjord.jpg" alt="Le Geirangerfjord entouré de montagnes, en Norvège">
                         <p>Une croisière au cœur des fjords, entre cascades vertigineuses et villages de pêcheurs aux maisons colorées.</p>
                         <table>
                             <caption>Information pratique</caption>
@@ -91,7 +131,7 @@
                     <article>
                         <h3>Kyoto au printemps</h3>
                         <p class="date">Publié le 5 avril 2026</p>
-                        <img src="https://picsum.photos/seed/kyoto/800/450" alt="Temple de Kyoto sous les cerisiers en fleurs">
+                        <img src="img/destinations/kyoto.jpg" alt="Le temple Myōhō-in sous les cerisiers en fleurs, à Kyoto">
                         <p>La saison des cerisiers en fleurs transforme Kyoto : temples, jardins zen et balades le long du chemin de la Philosophie.</p>
                         <form class="commentaire" action="index.html" method="get">
                             <label for="commentaire-kyoto">Ajouter un commentaire :</label>
@@ -102,7 +142,7 @@
                     <article>
                         <h3>Hanoï et la baie d'Halong</h3>
                         <p class="date">Publié le 19 mai 2026</p>
-                        <img src="https://picsum.photos/seed/halong/800/450" alt="Pitons calcaires de la baie d'Halong">
+                        <img src="img/destinations/halong.jpg" alt="Piton calcaire couvert de végétation dans la baie d'Halong">
                         <p>De l'effervescence du vieux quartier de Hanoï au calme de la baie d'Halong, un voyage tout en contrastes.</p>
                         <form class="commentaire" action="index.html" method="get">
                             <label for="commentaire-halong">Ajouter un commentaire :</label>
@@ -119,7 +159,7 @@
                     <article>
                         <h3>Road trip dans l'Ouest américain</h3>
                         <p class="date">Publié le 2 juillet 2026</p>
-                        <img src="https://picsum.photos/seed/canyon/800/450" alt="Route traversant un canyon">
+                        <img src="img/destinations/ouest.jpg" alt="Route menant aux buttes rocheuses de Monument Valley">
                         <p>Du Grand Canyon à Monument Valley, des paysages immenses à parcourir au rythme de la route 66.</p>
                         <form class="commentaire" action="index.html" method="get">
                             <label for="commentaire-ouest">Ajouter un commentaire :</label>
@@ -136,7 +176,7 @@
                     <article>
                         <h3>La Nouvelle-Zélande en van</h3>
                         <p class="date">Publié le 14 août 2026</p>
-                        <img src="https://picsum.photos/seed/zelande/800/450" alt="Lac et montagnes de Nouvelle-Zélande">
+                        <img src="img/destinations/zelande.jpg" alt="Le lac Pukaki et les sommets enneigés du mont Cook, en Nouvelle-Zélande">
                         <p>Lacs turquoise, glaciers et volcans : la Nouvelle-Zélande se prête parfaitement à un voyage en van aménagé.</p>
                         <form class="commentaire" action="index.html" method="get">
                             <label for="commentaire-zelande">Ajouter un commentaire :</label>
