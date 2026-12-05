@@ -11,35 +11,13 @@
                       (transform-style: preserve-3d) et tourne
      3. .cube-face  : chaque face est orientée (rotateX / rotateY)
                       puis avancée de la moitié de l'arête (translateZ)
+
+   La mise en page autour du cube (texte à gauche, cube à droite)
+   est faite avec la grille Bootstrap dans index.html.
    ========================================================== */
 
 
-/* ---------- 1. Mise en page de la section ---------- */
-
-.cube-intro {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 24px 64px;
-}
-
-.cube-intro-texte {
-    flex: 1 1 300px;
-}
-
-.cube-intro-texte p {
-    margin-bottom: 12px;
-}
-
-.cube-intro-astuce {
-    font-size: 0.9rem;
-    font-style: italic;
-    color: #777;
-}
-
-
-/* ---------- 2. La scène : point de vue et perspective ---------- */
+/* ---------- 1. La scène : point de vue et perspective ---------- */
 
 .cube-scene {
     --arete: 200px;                     /* longueur d'un côté du cube */
@@ -54,13 +32,24 @@
     perspective-origin: 50% 20%;        /* on regarde le cube légèrement du dessus */
 }
 
-/* Au survol, les faces s'écartent du centre : le cube « s'ouvre » */
-.cube-scene:hover {
+/* Au survol (ou au toucher / au clavier), les faces s'écartent du centre : le cube « s'ouvre » */
+.cube-scene:hover,
+.cube-scene:focus {
     --ecart: calc(var(--arete) * 0.8);
 }
 
+.cube-scene:focus {
+    outline: none;
+}
 
-/* ---------- 3. Le cube : il tourne sur lui-même ---------- */
+.cube-scene:focus-visible {
+    outline: 3px solid var(--couleur-principale);
+    outline-offset: 24px;
+    border-radius: 8px;
+}
+
+
+/* ---------- 2. Le cube : il tourne sur lui-même ---------- */
 
 .cube {
     position: relative;
@@ -75,7 +64,8 @@
     animation-iteration-count: infinite;
 }
 
-.cube-scene:hover .cube {
+.cube-scene:hover .cube,
+.cube-scene:focus .cube {
     animation-play-state: paused;
 }
 
@@ -93,7 +83,7 @@
 }
 
 
-/* ---------- 4. Les 6 faces ---------- */
+/* ---------- 3. Les 6 faces ---------- */
 
 .cube-face {
     position: absolute;
@@ -116,7 +106,7 @@
 .cube-face--haut    { transform: rotateX(90deg)  translateZ(var(--ecart)); }
 .cube-face--bas     { transform: rotateX(-90deg) translateZ(var(--ecart)); }
 
-/* Couleur du continent (reprend les couleurs de style.css) */
+/* Couleur du continent (variables définies dans custom_L221.css) */
 .cube-face--europe   { --couleur-face: var(--europe); }
 .cube-face--asie     { --couleur-face: var(--asie); }
 .cube-face--amerique { --couleur-face: var(--amerique); }
@@ -152,7 +142,7 @@
 }
 
 
-/* ---------- 5. L'ombre au sol ---------- */
+/* ---------- 4. L'ombre au sol ---------- */
 
 /* Un disque flou couché à plat (rotateX 90°) sous le cube */
 .cube-ombre {
@@ -167,7 +157,8 @@
     transition-timing-function: ease;
 }
 
-.cube-scene:hover .cube-ombre {
+.cube-scene:hover .cube-ombre,
+.cube-scene:focus .cube-ombre {
     opacity: 0.6;
     transform: translateY(calc(var(--arete) * 0.95)) rotateX(90deg) scale(1.5);
 }

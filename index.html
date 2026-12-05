@@ -3,258 +3,491 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#1f3a4d">
         <title>Accueil - Carnet de Route</title>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
-        <link rel="stylesheet" href="css/style.css">
+
+        <!-- Framework : Bootstrap 5.3 (mise en page, composants, transitions) + icônes Bootstrap -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+
+        <!-- Polices : Newsreader pour les titres, Poppins pour le texte -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Poppins:wght@400;500;600&display=swap">
+
+        <!-- Personnalisation de Bootstrap, puis l'objet 3D -->
         <link rel="stylesheet" href="css/custom_L221.css">
-        <link rel="stylesheet" href="css/form.css">
         <link rel="stylesheet" href="css/cube3d.css">
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
+        <script src="js/validation.js" defer></script>
         <script src="js/form.js" defer></script>
     </head>
-    <body>
-        <header>
-            <h1><a href="index.html">Carnet de Route</a></h1>
-            <nav>
-                <ul>
-                    <li><a href="index.html">Accueil</a></li>
-                    <li><a href="login.html">Connexion</a></li>
-                    <li><a href="about.html">Mentions légales</a></li>
-                </ul>
+    <body class="d-flex flex-column min-vh-100">
+        <a class="visually-hidden-focusable lien-evitement position-absolute top-0 start-0 m-2 btn btn-light" href="#contenu">Aller au contenu</a>
+
+        <!-- Menu Bootstrap : il se replie derrière un bouton sur petit écran (composant Collapse) -->
+        <header class="sticky-top shadow-sm">
+            <nav class="navbar navbar-expand-md bg-primary" data-bs-theme="dark" aria-label="Navigation principale">
+                <div class="container">
+                    <a class="navbar-brand d-flex align-items-center gap-2 fs-3" href="index.html">
+                        <i class="bi bi-compass" aria-hidden="true"></i>
+                        Carnet de Route
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="menu">
+                        <ul class="navbar-nav ms-auto gap-md-2 fw-semibold">
+                            <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Accueil</a></li>
+                            <li class="nav-item"><a class="nav-link" href="login.html">Connexion</a></li>
+                            <li class="nav-item"><a class="nav-link" href="about.html">Mentions légales</a></li>
+                        </ul>
+                    </div>
+                </div>
             </nav>
         </header>
 
-        <main class="accueil">
+        <main id="contenu" class="flex-grow-1">
             <!-- Objet 3D en HTML/CSS pur (css/cube3d.css) : un cube qui présente les 6 destinations -->
-            <section class="cube-intro">
-                <div class="cube-intro-texte">
-                    <h2>Le tour du monde en un cube</h2>
-                    <p>Six destinations, quatre continents : le cube tourne sur lui-même pour vous présenter chaque étape du carnet.</p>
-                    <p class="cube-intro-astuce">Survolez-le pour l'arrêter et l'ouvrir.</p>
-                </div>
+            <section class="bg-white border-bottom py-5" aria-labelledby="titre-accueil">
+                <div class="container">
+                    <div class="row align-items-center gy-4">
+                        <div class="col-lg-6">
+                            <h1 id="titre-accueil" class="display-5 mb-3">Le tour du monde en un cube</h1>
+                            <p class="lead">Six destinations, quatre continents&nbsp;: le cube tourne sur lui-même pour vous présenter chaque étape du carnet.</p>
+                            <p class="small fst-italic text-body-secondary">
+                                <i class="bi bi-hand-index-thumb me-1" aria-hidden="true"></i>
+                                Survolez-le (ou touchez-le) pour l'arrêter et l'ouvrir.
+                            </p>
 
-                <div class="cube-scene">
-                    <div class="cube-ombre"></div>
-                    <div class="cube">
-                        <figure class="cube-face cube-face--avant cube-face--europe">
-                            <img src="img/destinations/lisbonne.jpg" alt="">
-                            <figcaption><strong>Lisbonne</strong><span>Europe</span></figcaption>
-                        </figure>
-                        <figure class="cube-face cube-face--droite cube-face--europe">
-                            <img src="img/destinations/fjord.jpg" alt="">
-                            <figcaption><strong>Fjords de Norvège</strong><span>Europe</span></figcaption>
-                        </figure>
-                        <figure class="cube-face cube-face--arriere cube-face--asie">
-                            <img src="img/destinations/kyoto.jpg" alt="">
-                            <figcaption><strong>Kyoto</strong><span>Asie</span></figcaption>
-                        </figure>
-                        <figure class="cube-face cube-face--gauche cube-face--asie">
-                            <img src="img/destinations/halong.jpg" alt="">
-                            <figcaption><strong>Baie d'Halong</strong><span>Asie</span></figcaption>
-                        </figure>
-                        <figure class="cube-face cube-face--haut cube-face--amerique">
-                            <img src="img/destinations/ouest.jpg" alt="">
-                            <figcaption><strong>Ouest américain</strong><span>Amérique</span></figcaption>
-                        </figure>
-                        <figure class="cube-face cube-face--bas cube-face--oceanie">
-                            <img src="img/destinations/zelande.jpg" alt="">
-                            <figcaption><strong>Nouvelle-Zélande</strong><span>Océanie</span></figcaption>
-                        </figure>
+                            <nav class="mt-4" aria-label="Aller à un continent">
+                                <ul class="nav gap-2">
+                                    <li><a class="btn btn-sm btn-continent continent-europe rounded-pill px-3" href="#europe">Europe</a></li>
+                                    <li><a class="btn btn-sm btn-continent continent-asie rounded-pill px-3" href="#asie">Asie</a></li>
+                                    <li><a class="btn btn-sm btn-continent continent-amerique rounded-pill px-3" href="#amerique">Amérique</a></li>
+                                    <li><a class="btn btn-sm btn-continent continent-oceanie rounded-pill px-3" href="#oceanie">Océanie</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+
+                        <div class="col-lg-6 d-flex justify-content-center">
+                            <div class="cube-scene" tabindex="0" role="img" aria-label="Cube animé présentant les six destinations : Lisbonne, les fjords de Norvège, Kyoto, la baie d'Halong, l'Ouest américain et la Nouvelle-Zélande">
+                                <div class="cube-ombre"></div>
+                                <div class="cube">
+                                    <figure class="cube-face cube-face--avant cube-face--europe">
+                                        <img src="img/destinations/lisbonne.jpg" alt="" width="1200" height="800">
+                                        <figcaption><strong>Lisbonne</strong><span>Europe</span></figcaption>
+                                    </figure>
+                                    <figure class="cube-face cube-face--droite cube-face--europe">
+                                        <img src="img/destinations/fjord.jpg" alt="" width="1200" height="674">
+                                        <figcaption><strong>Fjords de Norvège</strong><span>Europe</span></figcaption>
+                                    </figure>
+                                    <figure class="cube-face cube-face--arriere cube-face--asie">
+                                        <img src="img/destinations/kyoto.jpg" alt="" width="1200" height="801">
+                                        <figcaption><strong>Kyoto</strong><span>Asie</span></figcaption>
+                                    </figure>
+                                    <figure class="cube-face cube-face--gauche cube-face--asie">
+                                        <img src="img/destinations/halong.jpg" alt="" width="1200" height="900">
+                                        <figcaption><strong>Baie d'Halong</strong><span>Asie</span></figcaption>
+                                    </figure>
+                                    <figure class="cube-face cube-face--haut cube-face--amerique">
+                                        <img src="img/destinations/ouest.jpg" alt="" width="1200" height="750">
+                                        <figcaption><strong>Ouest américain</strong><span>Amérique</span></figcaption>
+                                    </figure>
+                                    <figure class="cube-face cube-face--bas cube-face--oceanie">
+                                        <img src="img/destinations/zelande.jpg" alt="" width="1200" height="590">
+                                        <figcaption><strong>Nouvelle-Zélande</strong><span>Océanie</span></figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <section class="europe">
-                <h2>Europe</h2>
-                <div class="articles">
-                    <article>
-                        <h3>Lisbonne, la ville aux sept collines</h3>
-                        <p class="date">Publié le 12 mars 2026</p>
-                        <img src="img/destinations/lisbonne.jpg" alt="Les toits de l'Alfama à Lisbonne, vus du belvédère de Santa Luzia">
-                        <p>Entre les tramways jaunes, les azulejos et les miradouros, Lisbonne se découvre à pied, en montant et en descendant ses ruelles pavées.</p>
-                        <h4>Localisation :</h4>
-                        <iframe
-                            src="https://maps.google.com/maps?q=Lisbonne%2C%20Portugal&output=embed"
-                            title="Carte de Lisbonne"
-                            width="100%"
-                            height="200">
-                        </iframe>
-                        <form class="commentaire" action="index.html" method="get">
-                            <label for="commentaire-lisbonne">Ajouter un commentaire :</label>
-                            <textarea id="commentaire-lisbonne" name="commentaire" rows="5" placeholder="Votre commentaire..."></textarea>
-                            <button type="submit">Envoyer</button>
-                        </form>
-                    </article>
-                    <article>
-                        <h3>Les fjords de Norvège</h3>
-                        <p class="date">Publié le 28 avril 2026</p>
-                        <img src="img/destinations/fjord.jpg" alt="Le Geirangerfjord entouré de montagnes, en Norvège">
-                        <p>Une croisière au cœur des fjords, entre cascades vertigineuses et villages de pêcheurs aux maisons colorées.</p>
-                        <table>
-                            <caption>Information pratique</caption>
-                            <thead>
-                                <tr>
-                                    <th>Information</th>
-                                    <th>Détail</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Destination</td>
-                                    <td>Norvège</td>
-                                </tr>
-                                <tr>
-                                    <td>Budget</td>
-                                    <td>.... euro</td>
-                                </tr>
-                                <tr>
-                                    <td>Meilleure période</td>
-                                    <td>Mai à septembre</td>
-                                </tr>
-                                <tr>
-                                    <td>Activité</td>
-                                    <td>Croisière dans les fjords</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <form class="commentaire" action="index.html" method="get">
-                            <label for="commentaire-norvege">Ajouter un commentaire :</label>
-                            <textarea id="commentaire-norvege" name="commentaire" rows="5" placeholder="Votre commentaire..."></textarea>
-                            <button type="submit">Envoyer</button>
-                        </form>
+            <!-- ==================== EUROPE : deux articles côte à côte (grille Bootstrap) ==================== -->
+            <section id="europe" class="continent-europe py-5" aria-labelledby="titre-europe">
+                <div class="container">
+                    <h2 id="titre-europe" class="titre-continent mb-4">Europe</h2>
+                    <div class="row row-cols-1 row-cols-lg-2 g-4">
+                        <div class="col">
+                            <article class="card carte-article h-100 shadow-sm overflow-hidden">
+                                <div class="carte-image ratio ratio-16x9">
+                                    <img src="img/destinations/lisbonne.jpg" class="object-fit-cover" width="1200" height="800" loading="lazy" alt="Les toits de l'Alfama à Lisbonne, vus du belvédère de Santa Luzia">
+                                </div>
+                                <div class="card-body d-flex flex-column p-4">
+                                    <h3 class="card-title">Lisbonne, la ville aux sept collines</h3>
+                                    <p class="small text-body-secondary mb-3">
+                                        <i class="bi bi-calendar3 me-1" aria-hidden="true"></i>
+                                        Publié le <time datetime="2026-03-12">12 mars 2026</time>
+                                    </p>
+                                    <p class="card-text">Entre les tramways jaunes, les azulejos et les miradouros, Lisbonne se découvre à pied, en montant et en descendant ses ruelles pavées.</p>
+                                    <h4 class="h6 fw-semibold mt-2"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Localisation</h4>
+                                    <div class="ratio ratio-21x9 rounded-3 overflow-hidden mb-4">
+                                        <iframe src="https://maps.google.com/maps?q=Lisbonne%2C%20Portugal&amp;output=embed" title="Carte de Lisbonne" loading="lazy"></iframe>
+                                    </div>
+
+                                    <div class="mt-auto">
+                                        <button class="btn btn-continent btn-sm rounded-pill px-3" type="button" data-bs-toggle="collapse" data-bs-target="#zone-commentaire-lisbonne" aria-expanded="false" aria-controls="zone-commentaire-lisbonne">
+                                            <i class="bi bi-chat-dots me-1" aria-hidden="true"></i>
+                                            Ajouter un commentaire
+                                            <i class="bi bi-chevron-down chevron ms-1" aria-hidden="true"></i>
+                                        </button>
+                                        <div class="collapse" id="zone-commentaire-lisbonne">
+                                            <form class="pt-3" action="index.html" method="get">
+                                                <label for="commentaire-lisbonne" class="form-label fw-semibold">Votre commentaire</label>
+                                                <textarea class="form-control" id="commentaire-lisbonne" name="commentaire" rows="4" placeholder="Votre commentaire…"></textarea>
+                                                <div class="text-end mt-2">
+                                                    <button type="submit" class="btn btn-primary">Envoyer</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col">
+                            <article class="card carte-article h-100 shadow-sm overflow-hidden">
+                                <div class="carte-image ratio ratio-16x9">
+                                    <img src="img/destinations/fjord.jpg" class="object-fit-cover" width="1200" height="674" loading="lazy" alt="Le Geirangerfjord entouré de montagnes, en Norvège">
+                                </div>
+                                <div class="card-body d-flex flex-column p-4">
+                                    <h3 class="card-title">Les fjords de Norvège</h3>
+                                    <p class="small text-body-secondary mb-3">
+                                        <i class="bi bi-calendar3 me-1" aria-hidden="true"></i>
+                                        Publié le <time datetime="2026-04-28">28 avril 2026</time>
+                                    </p>
+                                    <p class="card-text">Une croisière au cœur des fjords, entre cascades vertigineuses et villages de pêcheurs aux maisons colorées.</p>
+
+                                    <div class="table-responsive mb-4">
+                                        <table class="table table-striped table-hover align-middle caption-top mb-0">
+                                            <caption class="fw-semibold text-primary">Information pratique</caption>
+                                            <thead class="entete-carnet">
+                                                <tr>
+                                                    <th scope="col">Information</th>
+                                                    <th scope="col">Détail</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Destination</td>
+                                                    <td>Norvège</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Budget</td>
+                                                    <td>.... euro</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Meilleure période</td>
+                                                    <td>Mai à septembre</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Activité</td>
+                                                    <td>Croisière dans les fjords</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <div class="mt-auto">
+                                        <button class="btn btn-continent btn-sm rounded-pill px-3" type="button" data-bs-toggle="collapse" data-bs-target="#zone-commentaire-norvege" aria-expanded="false" aria-controls="zone-commentaire-norvege">
+                                            <i class="bi bi-chat-dots me-1" aria-hidden="true"></i>
+                                            Ajouter un commentaire
+                                            <i class="bi bi-chevron-down chevron ms-1" aria-hidden="true"></i>
+                                        </button>
+                                        <div class="collapse" id="zone-commentaire-norvege">
+                                            <form class="pt-3" action="index.html" method="get">
+                                                <label for="commentaire-norvege" class="form-label fw-semibold">Votre commentaire</label>
+                                                <textarea class="form-control" id="commentaire-norvege" name="commentaire" rows="4" placeholder="Votre commentaire…"></textarea>
+                                                <div class="text-end mt-2">
+                                                    <button type="submit" class="btn btn-primary">Envoyer</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== ASIE ==================== -->
+            <section id="asie" class="continent-asie py-5" aria-labelledby="titre-asie">
+                <div class="container">
+                    <h2 id="titre-asie" class="titre-continent mb-4">Asie</h2>
+                    <div class="row row-cols-1 row-cols-lg-2 g-4">
+                        <div class="col">
+                            <article class="card carte-article h-100 shadow-sm overflow-hidden">
+                                <div class="carte-image ratio ratio-16x9">
+                                    <img src="img/destinations/kyoto.jpg" class="object-fit-cover" width="1200" height="801" loading="lazy" alt="Le temple Myōhō-in sous les cerisiers en fleurs, à Kyoto">
+                                </div>
+                                <div class="card-body d-flex flex-column p-4">
+                                    <h3 class="card-title">Kyoto au printemps</h3>
+                                    <p class="small text-body-secondary mb-3">
+                                        <i class="bi bi-calendar3 me-1" aria-hidden="true"></i>
+                                        Publié le <time datetime="2026-04-05">5 avril 2026</time>
+                                    </p>
+                                    <p class="card-text mb-4">La saison des cerisiers en fleurs transforme Kyoto&nbsp;: temples, jardins zen et balades le long du chemin de la Philosophie.</p>
+
+                                    <div class="mt-auto">
+                                        <button class="btn btn-continent btn-sm rounded-pill px-3" type="button" data-bs-toggle="collapse" data-bs-target="#zone-commentaire-kyoto" aria-expanded="false" aria-controls="zone-commentaire-kyoto">
+                                            <i class="bi bi-chat-dots me-1" aria-hidden="true"></i>
+                                            Ajouter un commentaire
+                                            <i class="bi bi-chevron-down chevron ms-1" aria-hidden="true"></i>
+                                        </button>
+                                        <div class="collapse" id="zone-commentaire-kyoto">
+                                            <form class="pt-3" action="index.html" method="get">
+                                                <label for="commentaire-kyoto" class="form-label fw-semibold">Votre commentaire</label>
+                                                <textarea class="form-control" id="commentaire-kyoto" name="commentaire" rows="4" placeholder="Votre commentaire…"></textarea>
+                                                <div class="text-end mt-2">
+                                                    <button type="submit" class="btn btn-primary">Envoyer</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col">
+                            <article class="card carte-article h-100 shadow-sm overflow-hidden">
+                                <div class="carte-image ratio ratio-16x9">
+                                    <img src="img/destinations/halong.jpg" class="object-fit-cover" width="1200" height="900" loading="lazy" alt="Piton calcaire couvert de végétation dans la baie d'Halong">
+                                </div>
+                                <div class="card-body d-flex flex-column p-4">
+                                    <h3 class="card-title">Hanoï et la baie d'Halong</h3>
+                                    <p class="small text-body-secondary mb-3">
+                                        <i class="bi bi-calendar3 me-1" aria-hidden="true"></i>
+                                        Publié le <time datetime="2026-05-19">19 mai 2026</time>
+                                    </p>
+                                    <p class="card-text mb-4">De l'effervescence du vieux quartier de Hanoï au calme de la baie d'Halong, un voyage tout en contrastes.</p>
+
+                                    <div class="mt-auto">
+                                        <button class="btn btn-continent btn-sm rounded-pill px-3" type="button" data-bs-toggle="collapse" data-bs-target="#zone-commentaire-halong" aria-expanded="false" aria-controls="zone-commentaire-halong">
+                                            <i class="bi bi-chat-dots me-1" aria-hidden="true"></i>
+                                            Ajouter un commentaire
+                                            <i class="bi bi-chevron-down chevron ms-1" aria-hidden="true"></i>
+                                        </button>
+                                        <div class="collapse" id="zone-commentaire-halong">
+                                            <form class="pt-3" action="index.html" method="get">
+                                                <label for="commentaire-halong" class="form-label fw-semibold">Votre commentaire</label>
+                                                <textarea class="form-control" id="commentaire-halong" name="commentaire" rows="4" placeholder="Votre commentaire…"></textarea>
+                                                <div class="text-end mt-2">
+                                                    <button type="submit" class="btn btn-primary">Envoyer</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== AMÉRIQUE : un seul article, carte horizontale ==================== -->
+            <section id="amerique" class="continent-amerique py-5" aria-labelledby="titre-amerique">
+                <div class="container">
+                    <h2 id="titre-amerique" class="titre-continent mb-4">Amérique</h2>
+                    <article class="card carte-article shadow-sm overflow-hidden">
+                        <div class="row g-0">
+                            <div class="col-md-5 carte-image">
+                                <img src="img/destinations/ouest.jpg" class="w-100 h-100 object-fit-cover" width="1200" height="750" loading="lazy" alt="Route menant aux buttes rocheuses de Monument Valley">
+                            </div>
+                            <div class="col-md-7">
+                                <div class="card-body d-flex flex-column h-100 p-4">
+                                    <h3 class="card-title">Road trip dans l'Ouest américain</h3>
+                                    <p class="small text-body-secondary mb-3">
+                                        <i class="bi bi-calendar3 me-1" aria-hidden="true"></i>
+                                        Publié le <time datetime="2026-07-02">2 juillet 2026</time>
+                                    </p>
+                                    <p class="card-text mb-4">Du Grand Canyon à Monument Valley, des paysages immenses à parcourir au rythme de la route 66.</p>
+
+                                    <div class="mt-auto">
+                                        <button class="btn btn-continent btn-sm rounded-pill px-3" type="button" data-bs-toggle="collapse" data-bs-target="#zone-commentaire-ouest" aria-expanded="false" aria-controls="zone-commentaire-ouest">
+                                            <i class="bi bi-chat-dots me-1" aria-hidden="true"></i>
+                                            Ajouter un commentaire
+                                            <i class="bi bi-chevron-down chevron ms-1" aria-hidden="true"></i>
+                                        </button>
+                                        <div class="collapse" id="zone-commentaire-ouest">
+                                            <form class="pt-3" action="index.html" method="get">
+                                                <label for="commentaire-ouest" class="form-label fw-semibold">Votre commentaire</label>
+                                                <textarea class="form-control" id="commentaire-ouest" name="commentaire" rows="4" placeholder="Votre commentaire…"></textarea>
+                                                <div class="text-end mt-2">
+                                                    <button type="submit" class="btn btn-primary">Envoyer</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </article>
                 </div>
             </section>
 
-            <section class="asie">
-                <h2>Asie</h2>
-                <div class="articles">
-                    <article>
-                        <h3>Kyoto au printemps</h3>
-                        <p class="date">Publié le 5 avril 2026</p>
-                        <img src="img/destinations/kyoto.jpg" alt="Le temple Myōhō-in sous les cerisiers en fleurs, à Kyoto">
-                        <p>La saison des cerisiers en fleurs transforme Kyoto : temples, jardins zen et balades le long du chemin de la Philosophie.</p>
-                        <form class="commentaire" action="index.html" method="get">
-                            <label for="commentaire-kyoto">Ajouter un commentaire :</label>
-                            <textarea id="commentaire-kyoto" name="commentaire" rows="5" placeholder="Votre commentaire..."></textarea>
-                            <button type="submit">Envoyer</button>
-                        </form>
-                    </article>
-                    <article>
-                        <h3>Hanoï et la baie d'Halong</h3>
-                        <p class="date">Publié le 19 mai 2026</p>
-                        <img src="img/destinations/halong.jpg" alt="Piton calcaire couvert de végétation dans la baie d'Halong">
-                        <p>De l'effervescence du vieux quartier de Hanoï au calme de la baie d'Halong, un voyage tout en contrastes.</p>
-                        <form class="commentaire" action="index.html" method="get">
-                            <label for="commentaire-halong">Ajouter un commentaire :</label>
-                            <textarea id="commentaire-halong" name="commentaire" rows="5" placeholder="Votre commentaire..."></textarea>
-                            <button type="submit">Envoyer</button>
-                        </form>
-                    </article>
-                </div>
-            </section>
+            <!-- ==================== OCÉANIE : un seul article, carte horizontale ==================== -->
+            <section id="oceanie" class="continent-oceanie py-5" aria-labelledby="titre-oceanie">
+                <div class="container">
+                    <h2 id="titre-oceanie" class="titre-continent mb-4">Océanie</h2>
+                    <article class="card carte-article shadow-sm overflow-hidden">
+                        <div class="row g-0">
+                            <div class="col-md-5 carte-image">
+                                <img src="img/destinations/zelande.jpg" class="w-100 h-100 object-fit-cover" width="1200" height="590" loading="lazy" alt="Le lac Pukaki et les sommets enneigés du mont Cook, en Nouvelle-Zélande">
+                            </div>
+                            <div class="col-md-7">
+                                <div class="card-body d-flex flex-column h-100 p-4">
+                                    <h3 class="card-title">La Nouvelle-Zélande en van</h3>
+                                    <p class="small text-body-secondary mb-3">
+                                        <i class="bi bi-calendar3 me-1" aria-hidden="true"></i>
+                                        Publié le <time datetime="2026-08-14">14 août 2026</time>
+                                    </p>
+                                    <p class="card-text mb-4">Lacs turquoise, glaciers et volcans&nbsp;: la Nouvelle-Zélande se prête parfaitement à un voyage en van aménagé.</p>
 
-            <section class="amerique">
-                <h2>Amérique</h2>
-                <div class="articles">
-                    <article>
-                        <h3>Road trip dans l'Ouest américain</h3>
-                        <p class="date">Publié le 2 juillet 2026</p>
-                        <img src="img/destinations/ouest.jpg" alt="Route menant aux buttes rocheuses de Monument Valley">
-                        <p>Du Grand Canyon à Monument Valley, des paysages immenses à parcourir au rythme de la route 66.</p>
-                        <form class="commentaire" action="index.html" method="get">
-                            <label for="commentaire-ouest">Ajouter un commentaire :</label>
-                            <textarea id="commentaire-ouest" name="commentaire" rows="5" placeholder="Votre commentaire..."></textarea>
-                            <button type="submit">Envoyer</button>
-                        </form>
+                                    <div class="mt-auto">
+                                        <button class="btn btn-continent btn-sm rounded-pill px-3" type="button" data-bs-toggle="collapse" data-bs-target="#zone-commentaire-zelande" aria-expanded="false" aria-controls="zone-commentaire-zelande">
+                                            <i class="bi bi-chat-dots me-1" aria-hidden="true"></i>
+                                            Ajouter un commentaire
+                                            <i class="bi bi-chevron-down chevron ms-1" aria-hidden="true"></i>
+                                        </button>
+                                        <div class="collapse" id="zone-commentaire-zelande">
+                                            <form class="pt-3" action="index.html" method="get">
+                                                <label for="commentaire-zelande" class="form-label fw-semibold">Votre commentaire</label>
+                                                <textarea class="form-control" id="commentaire-zelande" name="commentaire" rows="4" placeholder="Votre commentaire…"></textarea>
+                                                <div class="text-end mt-2">
+                                                    <button type="submit" class="btn btn-primary">Envoyer</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </article>
                 </div>
             </section>
 
-            <section class="oceanie">
-                <h2>Océanie</h2>
-                <div class="articles">
-                    <article>
-                        <h3>La Nouvelle-Zélande en van</h3>
-                        <p class="date">Publié le 14 août 2026</p>
-                        <img src="img/destinations/zelande.jpg" alt="Le lac Pukaki et les sommets enneigés du mont Cook, en Nouvelle-Zélande">
-                        <p>Lacs turquoise, glaciers et volcans : la Nouvelle-Zélande se prête parfaitement à un voyage en van aménagé.</p>
-                        <form class="commentaire" action="index.html" method="get">
-                            <label for="commentaire-zelande">Ajouter un commentaire :</label>
-                            <textarea id="commentaire-zelande" name="commentaire" rows="5" placeholder="Votre commentaire..."></textarea>
-                            <button type="submit">Envoyer</button>
-                        </form>
-                    </article>
+            <!-- ==================== PROPOSITION D'ARTICLE ==================== -->
+            <section id="proposition" class="py-5" aria-labelledby="titre-proposition">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-10 col-xl-8">
+                            <!-- novalidate : c'est js/validation.js (méthode Bootstrap) qui affiche les erreurs sous les champs -->
+                            <form class="card carte-formulaire shadow needs-validation" novalidate>
+                                <div class="card-body p-4 p-md-5">
+                                    <h2 id="titre-proposition" class="text-center mb-1">Votre proposition</h2>
+                                    <p class="text-center small fst-italic text-body-secondary mb-4">Les champs marqués d'un <span class="text-danger">*</span> sont obligatoires.</p>
+
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <div class="form-floating">
+                                                <input type="text" class="form-control" id="identifiant" name="identifiant" placeholder="Identifiant" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+                                                <label for="identifiant">Identifiant <span class="text-danger" aria-hidden="true">*</span></label>
+                                                <div class="invalid-feedback">Indiquez votre identifiant.</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="form-floating">
+                                                <input type="text" class="form-control" id="titre" name="titre" placeholder="Titre de l'article" autocomplete="off" required>
+                                                <label for="titre">Titre de l'article <span class="text-danger" aria-hidden="true">*</span></label>
+                                                <div class="invalid-feedback">Donnez un titre à votre article.</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="form-floating">
+                                                <input type="text" class="form-control" id="destination" name="destination" placeholder="Destination" autocomplete="off" required>
+                                                <label for="destination">Destination <span class="text-danger" aria-hidden="true">*</span></label>
+                                                <div class="invalid-feedback">Indiquez la destination.</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="form-floating">
+                                                <select class="form-select" id="continent" name="continent" required>
+                                                    <option value="" selected disabled>Choisissez…</option>
+                                                    <option value="europe">Europe</option>
+                                                    <option value="afrique">Afrique</option>
+                                                    <option value="asie">Asie</option>
+                                                    <option value="oceanie">Océanie</option>
+                                                    <option value="amerique">Amérique</option>
+                                                </select>
+                                                <label for="continent">Continent <span class="text-danger" aria-hidden="true">*</span></label>
+                                                <div class="invalid-feedback">Choisissez un continent dans la liste.</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="form-floating">
+                                                <input type="text" class="form-control" id="budget" name="budget" placeholder="Budget" autocomplete="off">
+                                                <label for="budget">Budget</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="form-floating">
+                                                <input type="text" class="form-control" id="periode" name="periode" placeholder="Période" autocomplete="off">
+                                                <label for="periode">Période</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <div class="form-floating">
+                                                <textarea class="form-control champ-long" id="description" name="description" placeholder="Description" required></textarea>
+                                                <label for="description">Description <span class="text-danger" aria-hidden="true">*</span></label>
+                                                <div class="invalid-feedback">Décrivez votre voyage en quelques lignes.</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <div class="form-floating">
+                                                <textarea class="form-control champ-long" id="activite" name="activite" placeholder="Activité à faire"></textarea>
+                                                <label for="activite">Activité à faire</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <fieldset class="bg-body-tertiary rounded-3 p-3">
+                                                <legend class="small fw-bold text-uppercase text-primary mb-2">RGPD</legend>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="rgpd" name="rgpd" required>
+                                                    <label class="form-check-label" for="rgpd">
+                                                        J'accepte que mes données soient utilisées conformément à la
+                                                        <a href="about.html#donnees">politique de confidentialité</a>
+                                                        <span class="text-danger" aria-hidden="true">*</span>
+                                                    </label>
+                                                    <div class="invalid-feedback">Cochez cette case pour envoyer votre proposition.</div>
+                                                </div>
+                                            </fieldset>
+                                        </div>
+
+                                        <div class="col-12 text-center pt-2">
+                                            <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 icon-link icon-link-hover">
+                                                Envoyer
+                                                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <!-- Zone vidéo : boutons et vidéo sont créés en JS (js/form.js) -->
+                            <div id="parcours" class="d-flex flex-column align-items-center gap-3 text-center mt-5"></div>
+                        </div>
+                    </div>
                 </div>
-            </section>
-
-            <section class="proposition">
-                <form>
-                    <h2>Votre proposition</h2>
-                    
-                    <div class="input-container">
-                        <label for="identifiant">Identifiant :</label>
-                        <input type="text" id="identifiant" name="identifiant" required>
-                    </div>
-
-                    <div class="input-container">
-                        <label for="titre">Titre de l'article :</label>
-                        <input type="text" id="titre" name="titre" required>
-                    </div>
-                
-                    <div class="input-container">
-                        <label for="destination">Destination :</label>
-                        <input type="text" id="destination" name="destination" required>
-                    </div>
-
-                    <div class="input-container">
-                        <label for="continent">Continent :</label>
-                        <select id="continent" name="continent" required>
-                            <option value="europe">Europe</option>
-                            <option value="afrique">Afrique</option>
-                            <option value="asie">Asie</option>
-                            <option value="oceanie">Océanie</option>
-                            <option value="amerique">Amérique</option>
-                        </select>
-                    </div>
-                    
-                    <div class="input-container">
-                        <label for="budget">Budget :</label>
-                        <input type="text" id="budget" name="budget">
-                    </div>
-
-                    <div class="input-container">
-                        <label for="periode">Période :</label>
-                        <input type="text" id="periode" name="periode">
-                    </div>
-                    
-                    <div class="input-container">
-                        <label for="description">Description :</label>
-                        <textarea type="text" id="description" name="description" required></textarea>
-                    </div>
-
-                    <div class="input-container">
-                        <label for="activite">Activité à faire :</label>
-                        <textarea type="text" id="activite" name="activite"></textarea>
-                    </div>
-
-                    <div class="input-container">
-                        <legend>rgpd :</legend>
-                        <input type="checkbox" id="rgpd" name="rgpd" required>
-                        <label for="rgpd">J'accepte que mes données soient utilisées conformément à la politique de confidentialité</label>
-                    </div>                
-
-                    <button type="submit">Envoyer</button>
-
-                </form>
-
-                <!-- Zone vidéo : boutons et vidéo sont créés en JS (js/form.js) -->
-                <div id="parcours" class="parcours"></div>
             </section>
         </main>
 
-        <footer>
-            <p>&copy; 2026 Carnet de Route - Tous droits réservés</p>
-            <p><a href="about.html">Mentions légales</a></p>
+        <footer class="bg-primary text-white py-4">
+            <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small">
+                <p class="mb-0">&copy; 2026 Carnet de Route - Tous droits réservés</p>
+                <a class="link-light link-offset-2" href="about.html">Mentions légales</a>
+            </div>
         </footer>
     </body>
 </html>

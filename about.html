@@ -3,114 +3,167 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#1f3a4d">
         <title>Mentions légales - Carnet de Route</title>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
-        <link rel="stylesheet" href="css/style.css">
+
+        <!-- Framework : Bootstrap 5.3 + icônes Bootstrap -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+
+        <!-- Polices : Newsreader pour les titres, Poppins pour le texte -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Poppins:wght@400;500;600&display=swap">
+
         <link rel="stylesheet" href="css/custom_L221.css">
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
     </head>
-    <body>
-        <header>
-            <h1><a href="index.html">Carnet de Route</a></h1>
-            <nav>
-                <ul>
-                    <li><a href="index.html">Accueil</a></li>
-                    <li><a href="login.html">Connexion</a></li>
-                    <li><a href="about.html">Mentions légales</a></li>
-                </ul>
+    <!-- Scrollspy Bootstrap : le sommaire surligne la section en cours de lecture -->
+    <body class="d-flex flex-column min-vh-100" data-bs-spy="scroll" data-bs-target="#sommaire" data-bs-root-margin="-100px 0px -80%">
+        <a class="visually-hidden-focusable lien-evitement position-absolute top-0 start-0 m-2 btn btn-light" href="#contenu">Aller au contenu</a>
+
+        <header class="sticky-top shadow-sm">
+            <nav class="navbar navbar-expand-md bg-primary" data-bs-theme="dark" aria-label="Navigation principale">
+                <div class="container">
+                    <a class="navbar-brand d-flex align-items-center gap-2 fs-3" href="index.html">
+                        <i class="bi bi-compass" aria-hidden="true"></i>
+                        Carnet de Route
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="menu">
+                        <ul class="navbar-nav ms-auto gap-md-2 fw-semibold">
+                            <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+                            <li class="nav-item"><a class="nav-link" href="login.html">Connexion</a></li>
+                            <li class="nav-item"><a class="nav-link active" aria-current="page" href="about.html">Mentions légales</a></li>
+                        </ul>
+                    </div>
+                </div>
             </nav>
         </header>
 
-        <main class="legal">
-            <h2>Mentions légales</h2>
+        <main id="contenu" class="flex-grow-1 py-5">
+            <div class="container">
+                <h1 class="display-5 mb-4">Mentions légales</h1>
 
-            <section>
-                <h3>1. Éditeur du site</h3>
-                <p>
-                    Le site Carnet de Route est édité par l'association fictive Carnet de Route,
-                    dont le siège social est situé au 12 rue des Voyageurs, 75011 Paris, France.
-                </p>
-                <ul>
-                    <li>Téléphone : 01 23 45 67 89</li>
-                    <li>Adresse e-mail : contact@carnetderoute.fr</li>
-                    <li>Numéro SIRET : 123 456 789 00012</li>
-                </ul>
-            </section>
+                <div class="row g-4 g-lg-5">
+                    <!-- Sommaire : au-dessus du texte sur mobile, colonne collante à gauche sur grand écran -->
+                    <div class="col-lg-4 col-xl-3">
+                        <nav id="sommaire" class="sommaire sticky-lg-top" aria-label="Sommaire">
+                            <p class="small fw-bold text-uppercase text-body-secondary mb-2">Sommaire</p>
+                            <div class="list-group shadow-sm">
+                                <a class="list-group-item list-group-item-action" href="#editeur">1. Éditeur du site</a>
+                                <a class="list-group-item list-group-item-action" href="#directeur">2. Directeur de la publication</a>
+                                <a class="list-group-item list-group-item-action" href="#hebergement">3. Hébergement</a>
+                                <a class="list-group-item list-group-item-action" href="#propriete">4. Propriété intellectuelle</a>
+                                <a class="list-group-item list-group-item-action" href="#donnees">5. Données personnelles</a>
+                                <a class="list-group-item list-group-item-action" href="#cookies">6. Cookies</a>
+                                <a class="list-group-item list-group-item-action" href="#responsabilite">7. Responsabilité</a>
+                                <a class="list-group-item list-group-item-action" href="#credits">8. Crédits photos</a>
+                            </div>
+                        </nav>
+                    </div>
 
-            <section>
-                <h3>2. Directeur de la publication</h3>
-                <p>
-                    Le directeur de la publication est Jean Dupont, en sa qualité de président de l'association.
-                </p>
-            </section>
+                    <div class="col-lg-8 col-xl-9 espace-fin">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body p-4 p-md-5 vstack gap-5">
+                                <section id="editeur" aria-labelledby="titre-editeur">
+                                    <h2 id="titre-editeur" class="h3">1. Éditeur du site</h2>
+                                    <p>
+                                        Le site Carnet de Route est édité par l'association fictive Carnet de Route,
+                                        dont le siège social est situé au 12 rue des Voyageurs, 75011 Paris, France.
+                                    </p>
+                                    <ul class="mb-0">
+                                        <li>Téléphone&nbsp;: 01 23 45 67 89</li>
+                                        <li>Adresse e-mail&nbsp;: contact@carnetderoute.fr</li>
+                                        <li>Numéro SIRET&nbsp;: 123 456 789 00012</li>
+                                    </ul>
+                                </section>
 
-            <section>
-                <h3>3. Hébergement</h3>
-                <p>
-                    Le site est hébergé par la société fictive WebHost SAS, 45 avenue du Serveur, 69000 Lyon, France.
-                    Téléphone : 04 98 76 54 32.
-                </p>
-            </section>
+                                <section id="directeur" aria-labelledby="titre-directeur">
+                                    <h2 id="titre-directeur" class="h3">2. Directeur de la publication</h2>
+                                    <p class="mb-0">
+                                        Le directeur de la publication est Jean Dupont, en sa qualité de président de l'association.
+                                    </p>
+                                </section>
 
-            <section>
-                <h3>4. Propriété intellectuelle</h3>
-                <p>
-                    L'ensemble des contenus présents sur ce site (textes, photographies, logos, mise en page) est la
-                    propriété exclusive de Carnet de Route, sauf mention contraire. Toute reproduction, représentation
-                    ou diffusion, totale ou partielle, sans autorisation écrite préalable est interdite et constitue
-                    une contrefaçon sanctionnée par le Code de la propriété intellectuelle.
-                </p>
-            </section>
+                                <section id="hebergement" aria-labelledby="titre-hebergement">
+                                    <h2 id="titre-hebergement" class="h3">3. Hébergement</h2>
+                                    <p class="mb-0">
+                                        Le site est hébergé par la société fictive WebHost SAS, 45 avenue du Serveur, 69000 Lyon, France.
+                                        Téléphone&nbsp;: 04 98 76 54 32.
+                                    </p>
+                                </section>
 
-            <section>
-                <h3>5. Données personnelles</h3>
-                <p>
-                    Conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et
-                    Libertés, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition concernant
-                    vos données personnelles. Pour exercer ces droits, il suffit d'écrire à contact@carnetderoute.fr.
-                </p>
-                <p>
-                    Les données collectées via le formulaire de connexion sont uniquement utilisées pour l'administration
-                    du blog et ne sont en aucun cas transmises à des tiers.
-                </p>
-            </section>
+                                <section id="propriete" aria-labelledby="titre-propriete">
+                                    <h2 id="titre-propriete" class="h3">4. Propriété intellectuelle</h2>
+                                    <p class="mb-0">
+                                        L'ensemble des contenus présents sur ce site (textes, photographies, logos, mise en page) est la
+                                        propriété exclusive de Carnet de Route, sauf mention contraire. Toute reproduction, représentation
+                                        ou diffusion, totale ou partielle, sans autorisation écrite préalable est interdite et constitue
+                                        une contrefaçon sanctionnée par le Code de la propriété intellectuelle.
+                                    </p>
+                                </section>
 
-            <section>
-                <h3>6. Cookies</h3>
-                <p>
-                    Ce site n'utilise aucun cookie publicitaire. Seuls des cookies techniques, nécessaires au bon
-                    fonctionnement de l'espace d'administration, peuvent être déposés sur votre navigateur.
-                </p>
-            </section>
+                                <section id="donnees" aria-labelledby="titre-donnees">
+                                    <h2 id="titre-donnees" class="h3">5. Données personnelles</h2>
+                                    <p>
+                                        Conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et
+                                        Libertés, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition concernant
+                                        vos données personnelles. Pour exercer ces droits, il suffit d'écrire à contact@carnetderoute.fr.
+                                    </p>
+                                    <p class="mb-0">
+                                        Les données collectées via le formulaire de connexion sont uniquement utilisées pour l'administration
+                                        du blog et ne sont en aucun cas transmises à des tiers.
+                                    </p>
+                                </section>
 
-            <section>
-                <h3>7. Responsabilité</h3>
-                <p>
-                    Les informations publiées sur ce blog sont fournies à titre indicatif. Carnet de Route ne saurait
-                    être tenu responsable des erreurs, omissions ou d'un éventuel changement des conditions de voyage
-                    (horaires, tarifs, formalités) décrits dans les articles.
-                </p>
-            </section>
+                                <section id="cookies" aria-labelledby="titre-cookies">
+                                    <h2 id="titre-cookies" class="h3">6. Cookies</h2>
+                                    <p class="mb-0">
+                                        Ce site n'utilise aucun cookie publicitaire. Seuls des cookies techniques, nécessaires au bon
+                                        fonctionnement de l'espace d'administration, peuvent être déposés sur votre navigateur.
+                                    </p>
+                                </section>
 
-            <section>
-                <h3>8. Crédits photos</h3>
-                <p>
-                    Les photographies des destinations proviennent de Wikimedia Commons. Elles ont été redimensionnées
-                    et sont utilisées selon les termes de leur licence Creative Commons.
-                </p>
-                <ul>
-                    <li>Lisbonne : <a href="https://commons.wikimedia.org/wiki/File:Lissabon_-_Santa_Luzia_-_Alfama_-_2.jpg">Ingo Mehling</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
-                    <li>Fjords de Norvège : <a href="https://commons.wikimedia.org/wiki/File:Geirangerfjord_from_%C3%98rnesvingen,_2013_June.jpg">Ximonic (Simo Räsänen)</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
-                    <li>Kyoto : <a href="https://commons.wikimedia.org/wiki/File:Myohoin_temple_with_cherry_blossoms_in_Kyoto_-_Apr_7,_2014.jpg">Ryosuke Yagi</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
-                    <li>Baie d'Halong : <a href="https://commons.wikimedia.org/wiki/File:Ha-Long-Bay3.jpg">Steven C. Price</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
-                    <li>Ouest américain : <a href="https://commons.wikimedia.org/wiki/File:Forrest_Gump_Point_Monument_Valley_November_2018_001.jpg">King of Hearts</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
-                    <li>Nouvelle-Zélande : <a href="https://commons.wikimedia.org/wiki/File:Lake_Pukaki_21.jpg">Krzysztof Golik</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
-                </ul>
-            </section>
+                                <section id="responsabilite" aria-labelledby="titre-responsabilite">
+                                    <h2 id="titre-responsabilite" class="h3">7. Responsabilité</h2>
+                                    <p class="mb-0">
+                                        Les informations publiées sur ce blog sont fournies à titre indicatif. Carnet de Route ne saurait
+                                        être tenu responsable des erreurs, omissions ou d'un éventuel changement des conditions de voyage
+                                        (horaires, tarifs, formalités) décrits dans les articles.
+                                    </p>
+                                </section>
+
+                                <section id="credits" aria-labelledby="titre-credits">
+                                    <h2 id="titre-credits" class="h3">8. Crédits photos</h2>
+                                    <p>
+                                        Les photographies des destinations proviennent de Wikimedia Commons. Elles ont été redimensionnées
+                                        et sont utilisées selon les termes de leur licence Creative Commons.
+                                    </p>
+                                    <ul class="mb-0">
+                                        <li>Lisbonne&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Lissabon_-_Santa_Luzia_-_Alfama_-_2.jpg">Ingo Mehling</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+                                        <li>Fjords de Norvège&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Geirangerfjord_from_%C3%98rnesvingen,_2013_June.jpg">Ximonic (Simo Räsänen)</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+                                        <li>Kyoto&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Myohoin_temple_with_cherry_blossoms_in_Kyoto_-_Apr_7,_2014.jpg">Ryosuke Yagi</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+                                        <li>Baie d'Halong&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Ha-Long-Bay3.jpg">Steven C. Price</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+                                        <li>Ouest américain&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Forrest_Gump_Point_Monument_Valley_November_2018_001.jpg">King of Hearts</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+                                        <li>Nouvelle-Zélande&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Lake_Pukaki_21.jpg">Krzysztof Golik</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+                                    </ul>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </main>
 
-        <footer>
-            <p>&copy; 2026 Carnet de Route - Tous droits réservés</p>
-            <p><a href="about.html">Mentions légales</a></p>
+        <footer class="bg-primary text-white py-4">
+            <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small">
+                <p class="mb-0">&copy; 2026 Carnet de Route - Tous droits réservés</p>
+                <a class="link-light link-offset-2" href="about.html">Mentions légales</a>
+            </div>
         </footer>
     </body>
 </html>

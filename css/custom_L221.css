@@ -1,69 +1,375 @@
-/* Zoom des images au survol */
-article img {
-    transition-property: transform;
-    transition-duration: 0.5s;
+*, *:after, *:before {margin: 0;padding: 0;box-sizing: border-box}
+
+/* ==========================================================
+   custom_L221.css — Personnalisation de Bootstrap 5.3
+
+   Bootstrap gère la mise en page (grille, cartes, formulaires)
+   et une partie des effets : menu repliable, commentaires qui
+   se déplient, étiquettes flottantes, fondus de la vidéo,
+   sommaire qui suit la lecture.
+
+   Ce fichier :
+     1. remplace les couleurs et polices de Bootstrap par celles du carnet ;
+     2. recolore les composants dont le bleu est figé dans bootstrap.css ;
+     3. donne à chaque continent sa couleur ;
+     4. ajoute les effets que Bootstrap ne propose pas ;
+     5. coupe ces effets si l'utilisateur demande moins d'animations.
+   ========================================================== */
+
+
+/* ---------- 1. Thème du carnet ---------- */
+
+:root {
+    --couleur-principale: #1f3a4d;
+    --couleur-principale-fonce: #152836;
+    --couleur-accent: #e9a23b;
+    --couleur-fond: #f5f1ea;
+
+    /* Couleurs des continents (contraste ≥ 4,5:1 sur blanc) */
+    --europe: #2f6fb0;
+    --asie: #c4452f;
+    --amerique: #2f7a45;
+    --oceanie: #7a4fa3;
+
+    --police-titres: "Newsreader", Georgia, "Times New Roman", serif;
+
+    /* Variables lues par Bootstrap : le bleu par défaut devient le bleu nuit du carnet */
+    --bs-primary: #1f3a4d;
+    --bs-primary-rgb: 31, 58, 77;
+    --bs-primary-text-emphasis: #152836;
+    --bs-primary-bg-subtle: #dfe7ed;
+    --bs-primary-border-subtle: #b7c7d3;
+
+    --bs-body-font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --bs-body-line-height: 1.6;
+    --bs-body-color: #2b2b2b;
+    --bs-body-color-rgb: 43, 43, 43;
+    --bs-heading-color: var(--couleur-principale);
+
+    --bs-link-color: #1f3a4d;
+    --bs-link-color-rgb: 31, 58, 77;
+    --bs-link-hover-color: #2f6fb0;
+    --bs-link-hover-color-rgb: 47, 111, 176;
+
+    --bs-border-radius: 0.5rem;
+    --bs-border-radius-lg: 0.75rem;
+    --bs-border-radius-xl: 1rem;
+    --bs-focus-ring-color: rgba(31, 58, 77, 0.35);
+}
+
+/* Fond crème pour la page, les cartes et les champs restent blancs */
+body {
+    background-color: var(--couleur-fond);
+}
+
+h1, h2, h3, h4,
+.h1, .h2, .h3, .h4,
+.display-5,
+.navbar-brand {
+    font-family: var(--police-titres);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+/* Les ancres (#europe, #donnees…) ne passent pas sous le menu collant */
+[id] {
+    scroll-margin-top: 6rem;
+}
+
+/* Lien d'évitement « Aller au contenu » : au-dessus du menu quand il reçoit le focus */
+.lien-evitement {
+    z-index: 1100;
+}
+
+
+/* ---------- 2. Composants Bootstrap recolorés ---------- */
+
+/* Bouton principal : bleu nuit, orange au survol (comme la version sans framework) */
+.btn-primary {
+    --bs-btn-bg: var(--couleur-principale);
+    --bs-btn-border-color: var(--couleur-principale);
+    --bs-btn-hover-color: var(--couleur-principale);
+    --bs-btn-hover-bg: var(--couleur-accent);
+    --bs-btn-hover-border-color: var(--couleur-accent);
+    --bs-btn-focus-shadow-rgb: 31, 58, 77;
+    --bs-btn-active-color: var(--couleur-principale);
+    --bs-btn-active-bg: var(--couleur-accent);
+    --bs-btn-active-border-color: var(--couleur-accent);
+    --bs-btn-disabled-bg: var(--couleur-principale);
+    --bs-btn-disabled-border-color: var(--couleur-principale);
+}
+
+/* Bouton contour aux couleurs du continent (défini par --continent, voir partie 3) */
+.btn-continent {
+    --bs-btn-color: var(--continent);
+    --bs-btn-border-color: var(--continent);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--continent);
+    --bs-btn-hover-border-color: var(--continent);
+    --bs-btn-focus-shadow-rgb: 31, 58, 77;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--continent);
+    --bs-btn-active-border-color: var(--continent);
+}
+
+/* Bouton de commentaire ouvert : il reste plein tant que la zone est dépliée */
+.btn-continent[aria-expanded="true"] {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--continent);
+}
+
+/* Champs : bordure bleu nuit au focus au lieu du bleu Bootstrap */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--couleur-principale);
+    box-shadow: 0 0 0 0.25rem rgba(31, 58, 77, 0.2);
+}
+
+.form-check-input:checked {
+    background-color: var(--couleur-principale);
+    border-color: var(--couleur-principale);
+}
+
+/* Zones de texte longues avec étiquette flottante */
+.form-floating > .champ-long {
+    height: 8rem;
+}
+
+/* Après un envoi, Bootstrap met une coche verte sur tout champ valide :
+   on la réserve aux champs obligatoires, les champs facultatifs restent neutres */
+.was-validated .form-control:valid:not(:required),
+.was-validated .form-select:valid:not(:required),
+.was-validated .form-check-input:valid:not(:required) {
+    border-color: var(--bs-border-color);
+    background-image: none;
+    padding-right: 0.75rem;
+}
+
+.was-validated .form-check-input:valid:not(:required) {
+    padding-right: 0;
+}
+
+.was-validated .form-check-input:valid:not(:required):checked {
+    background-color: var(--couleur-principale);
+    background-image: var(--bs-form-check-bg-image);
+    border-color: var(--couleur-principale);
+}
+
+.was-validated .form-control:valid:not(:required):focus,
+.was-validated .form-select:valid:not(:required):focus,
+.was-validated .form-check-input:valid:not(:required):focus {
+    border-color: var(--couleur-principale);
+    box-shadow: 0 0 0 0.25rem rgba(31, 58, 77, 0.2);
+}
+
+.was-validated .form-check-input:valid:not(:required) ~ .form-check-label {
+    color: inherit;
+}
+
+/* Étiquette flottante dans un groupe (icône + champ) : afficher l'erreur Bootstrap */
+.was-validated .input-group .form-floating:has(:invalid) ~ .invalid-feedback {
+    display: block;
+}
+
+/* Menu sur fond bleu nuit : liens plus lisibles, focus orange */
+.navbar[data-bs-theme="dark"] {
+    --bs-navbar-color: rgba(255, 255, 255, 0.85);
+    --bs-navbar-hover-color: #fff;
+    --bs-navbar-active-color: #fff;
+}
+
+.navbar .navbar-nav {
+    --bs-nav-link-padding-y: 0.65rem; /* zone cliquable d'au moins 44 px */
+}
+
+.navbar .nav-link:focus-visible,
+.navbar-brand:focus-visible {
+    outline: 0;
+    border-radius: var(--bs-border-radius-sm);
+    box-shadow: 0 0 0 0.2rem var(--couleur-accent);
+}
+
+/* Sommaire des mentions légales (scrollspy) */
+.list-group {
+    --bs-list-group-active-bg: var(--couleur-principale);
+    --bs-list-group-active-border-color: var(--couleur-principale);
+}
+
+/* En-tête de tableau bleu nuit */
+.entete-carnet {
+    --bs-table-color: #fff;
+    --bs-table-bg: var(--couleur-principale);
+    --bs-table-border-color: var(--couleur-principale);
+}
+
+.table {
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ---------- 3. Couleur de chaque continent ---------- */
+
+/* La classe continent-… fixe --continent : titres, bordures et boutons la réutilisent */
+.continent-europe   { --continent: var(--europe); }
+.continent-asie     { --continent: var(--asie); }
+.continent-amerique { --continent: var(--amerique); }
+.continent-oceanie  { --continent: var(--oceanie); }
+
+.titre-continent {
+    color: var(--continent);
+    padding-left: 0.85rem;
+    border-left: 0.35rem solid var(--continent);
+    line-height: 1.1;
+}
+
+.carte-article {
+    --bs-card-border-width: 0;
+    border-top: 0.35rem solid var(--continent);
+}
+
+.carte-article .card-title {
+    color: var(--continent);
+}
+
+
+/* ---------- 4. Effets ajoutés à Bootstrap ---------- */
+
+/* 4a. Cartes d'articles : la carte se soulève et la photo zoome au survol */
+.carte-article {
+    transition-property: transform, box-shadow;
+    transition-duration: 0.3s;
     transition-timing-function: ease;
 }
 
-article img:hover {
-    transform: scaleX(1.04) scaleY(1.04);
+.carte-article:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--bs-box-shadow-lg) !important; /* remplace .shadow-sm de Bootstrap */
 }
 
-/*Déplacement des liens du menu */
-nav a {
+.carte-image img {
+    transition-property: transform;
+    transition-duration: 0.6s;
+    transition-timing-function: ease;
+}
+
+.carte-article:hover .carte-image img {
+    transform: scale(1.06);
+}
+
+/* 4b. Menu : un trait orange se déploie sous le lien survolé ou de la page en cours */
+.navbar .nav-link {
+    position: relative;
+}
+
+.navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0.4rem;
+    width: 1.75rem;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--couleur-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition-property: transform;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out;
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after {
+    transform: scaleX(1);
+}
+
+/* Menu déplié en ligne (écrans moyens et plus) : le trait fait toute la largeur du lien */
+@media (min-width: 768px) {
+    .navbar .nav-link::after {
+        left: var(--bs-navbar-nav-link-padding-x);
+        right: var(--bs-navbar-nav-link-padding-x);
+        width: auto;
+    }
+}
+
+/* 4c. Logo : la boussole pivote au survol */
+.navbar-brand .bi {
+    display: inline-block;
+    color: var(--couleur-accent);
+    transition-property: transform;
+    transition-duration: 0.4s;
+    transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.navbar-brand:hover .bi {
+    transform: rotate(-25deg) scale(1.1);
+}
+
+/* 4d. Chevron du bouton de commentaire : il se retourne quand la zone est ouverte */
+.chevron {
     display: inline-block;
     transition-property: transform;
     transition-duration: 0.3s;
     transition-timing-function: ease;
 }
 
-nav a:hover {
-    transform: translateY(-4px);
+[aria-expanded="true"] > .chevron {
+    transform: rotate(180deg);
 }
 
-header h1 {
-    transition-property: transform;
-    transition-duration: 0.3s;
+/* 4e. Cartes de formulaire : bandeau orange en haut */
+.carte-formulaire {
+    --bs-card-border-width: 0;
+    border-top: 0.4rem solid var(--couleur-accent);
+}
+
+/* Pastille ronde qui porte l'icône de la page de connexion */
+.pastille {
+    width: 3.5rem;
+    height: 3.5rem;
+}
+
+/* 4f. Zone vidéo créée par js/form.js */
+.parcours-video {
+    max-width: 40rem;
+}
+
+/* 4g. Sommaire des mentions légales : reste visible sous le menu, l'entrée active glisse en douceur */
+.sommaire {
+    top: 6rem;
+}
+
+.sommaire .list-group-item {
+    transition-property: background-color, color;
+    transition-duration: 0.2s;
     transition-timing-function: ease;
 }
 
-header h1:hover {
-    transform: translateY(-4px);
+/* Sur grand écran, de la place après la dernière section : chacune peut monter
+   sous le menu, et le sommaire surligne bien celle que l'on vient de choisir */
+@media (min-width: 992px) {
+    .espace-fin {
+        padding-bottom: calc(100vh - 31rem);
+    }
 }
 
-/*Déplacement des titres des continents */
-section h2 {
-    transition-property: transform;
-    transition-duration: 0.3s;
-    transition-timing-function: ease;
-}
 
-section h2:hover {
-    transform: translateX(10px);
-}
+/* ---------- 5. Accessibilité : moins d'animations si demandé ---------- */
 
-/*Agrandissement des boutons */
-button {
-    transition-property: transform;
-    transition-duration: 0.5s;
-    transition-timing-function: ease;
-}
+@media (prefers-reduced-motion: reduce) {
+    .carte-article,
+    .carte-image img,
+    .navbar .nav-link::after,
+    .navbar-brand .bi,
+    .chevron,
+    .sommaire .list-group-item {
+        transition: none;
+    }
 
-button:hover {
-    transform: scaleX(1.1) scaleY(1.1);
-}
-
-button:active {
-    transform: scaleX(0.9) scaleY(0.9);
-}
-
-/*Animation des zones de commentaire */
-textarea {
-    transition-property: transform;
-    transition-duration: 0.3s;
-    transition-timing-function: ease;
-}
-
-textarea:focus {
-    transform: scaleX(1.01) scaleY(1.01);
+    .carte-article:hover,
+    .carte-article:hover .carte-image img,
+    .navbar-brand:hover .bi {
+        transform: none;
+    }
 }
